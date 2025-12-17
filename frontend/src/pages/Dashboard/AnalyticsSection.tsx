@@ -31,8 +31,8 @@ export default function AnalyticsSection() {
     {
       title: "Total Books",
       value: stats.totalBooks,
-      color: "#2563eb",
-      bg: "#eff6ff",
+      color: "#1e293b",
+      bg: "#f1f5f9",
     },
     {
       title: "Unique Authors",

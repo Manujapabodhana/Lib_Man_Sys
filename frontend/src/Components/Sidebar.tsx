@@ -64,8 +64,8 @@ export default function Sidebar({ active, onChange }: Props) {
                 padding: "12px 16px",
                 textAlign: "left",
                 border: "none",
-                background: active === tab.id ? "#eff6ff" : "transparent",
-                color: active === tab.id ? "#2563eb" : "#64748b",
+                background: active === tab.id ? "#f1f5f9" : "transparent",
+                color: active === tab.id ? "#0f172a" : "#64748b",
                 borderRadius: "4px",
                 cursor: "pointer",
                 fontWeight: active === tab.id ? 600 : 500,
@@ -74,7 +74,7 @@ export default function Sidebar({ active, onChange }: Props) {
                 alignItems: "center",
                 gap: "12px",
                 transition: "all 0.15s ease",
-                borderLeft: active === tab.id ? "3px solid #2563eb" : "3px solid transparent",
+                borderLeft: active === tab.id ? "3px solid #1e293b" : "3px solid transparent",
               }}
               onMouseEnter={(e) => {
                 if (active !== tab.id) {

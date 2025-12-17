@@ -106,7 +106,7 @@ export default function BooksSection() {
           onClick={refresh}
           style={{
             padding: "8px 16px",
-            background: "#2563eb",
+            background: "#1e293b",
             color: "white",
             border: "none",
             borderRadius: "4px",
@@ -119,10 +119,10 @@ export default function BooksSection() {
             transition: "background 0.15s ease",
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.background = "#1e40af";
+            e.currentTarget.style.background = "#0f172a";
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.background = "#2563eb";
+            e.currentTarget.style.background = "#1e293b";
           }}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -186,7 +186,7 @@ export default function BooksSection() {
                 key={b.id}
                 style={{
                   background: "white",
-                  border: isEditing ? "2px solid #2563eb" : "1px solid #e2e8f0",
+                  border: isEditing ? "2px solid #1e293b" : "1px solid #e2e8f0",
                   borderRadius: "6px",
                   padding: "20px",
                   transition: "all 0.15s ease",
@@ -222,7 +222,7 @@ export default function BooksSection() {
                           outline: "none",
                         }}
                         onFocus={(e) => {
-                          e.currentTarget.style.borderColor = "#2563eb";
+                          e.currentTarget.style.borderColor = "#1e293b";
                         }}
                         onBlur={(e) => {
                           e.currentTarget.style.borderColor = "#cbd5e1";
@@ -246,7 +246,7 @@ export default function BooksSection() {
                           outline: "none",
                         }}
                         onFocus={(e) => {
-                          e.currentTarget.style.borderColor = "#2563eb";
+                          e.currentTarget.style.borderColor = "#1e293b";
                         }}
                         onBlur={(e) => {
                           e.currentTarget.style.borderColor = "#cbd5e1";
@@ -273,7 +273,7 @@ export default function BooksSection() {
                           fontFamily: "inherit",
                         }}
                         onFocus={(e) => {
-                          e.currentTarget.style.borderColor = "#2563eb";
+                          e.currentTarget.style.borderColor = "#1e293b";
                         }}
                         onBlur={(e) => {
                           e.currentTarget.style.borderColor = "#cbd5e1";
@@ -379,7 +379,7 @@ export default function BooksSection() {
                         style={{
                           flex: 1,
                           padding: "8px 14px",
-                          background: "#2563eb",
+                          background: "#1e293b",
                           color: "white",
                           border: "none",
                           borderRadius: "4px",
@@ -389,10 +389,10 @@ export default function BooksSection() {
                           transition: "background 0.15s ease",
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.background = "#1e40af";
+                          e.currentTarget.style.background = "#0f172a";
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.background = "#2563eb";
+                          e.currentTarget.style.background = "#1e293b";
                         }}
                       >
                         Edit

@@ -111,7 +111,7 @@ export default function AddBookSection({ onCreated }: Props) {
                 background: "white",
               }}
               onFocus={(e) => {
-                e.currentTarget.style.borderColor = "#2563eb";
+                e.currentTarget.style.borderColor = "#1e293b";
               }}
               onBlur={(e) => {
                 e.currentTarget.style.borderColor = "#cbd5e1";
@@ -148,7 +148,7 @@ export default function AddBookSection({ onCreated }: Props) {
                 background: "white",
               }}
               onFocus={(e) => {
-                e.currentTarget.style.borderColor = "#2563eb";
+                e.currentTarget.style.borderColor = "#1e293b";
               }}
               onBlur={(e) => {
                 e.currentTarget.style.borderColor = "#cbd5e1";
@@ -187,7 +187,7 @@ export default function AddBookSection({ onCreated }: Props) {
               background: "white",
             }}
             onFocus={(e) => {
-              e.currentTarget.style.borderColor = "#2563eb";
+              e.currentTarget.style.borderColor = "#1e293b";
             }}
             onBlur={(e) => {
               e.currentTarget.style.borderColor = "#cbd5e1";
@@ -209,7 +209,7 @@ export default function AddBookSection({ onCreated }: Props) {
             disabled={loading}
             style={{
               padding: "10px 24px",
-              background: loading ? "#94a3b8" : "#2563eb",
+              background: loading ? "#94a3b8" : "#1e293b",
               color: "white",
               border: "none",
               borderRadius: "4px",
@@ -221,12 +221,12 @@ export default function AddBookSection({ onCreated }: Props) {
             }}
             onMouseEnter={(e) => {
               if (!loading) {
-                e.currentTarget.style.background = "#1e40af";
+                e.currentTarget.style.background = "#0f172a";
               }
             }}
             onMouseLeave={(e) => {
               if (!loading) {
-                e.currentTarget.style.background = "#2563eb";
+                e.currentTarget.style.background = "#1e293b";
               }
             }}
           >

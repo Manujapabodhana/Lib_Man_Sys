@@ -1,4 +1,8 @@
+import { useAuth } from "../context/AuthContext";
+
 export default function Header() {
+  const { user, logout } = useAuth();
+
   return (
     <header
       style={{
@@ -14,7 +18,7 @@ export default function Header() {
             style={{
               width: "40px",
               height: "40px",
-              background: "#2563eb",
+              background: "#1e293b",
               borderRadius: "6px",
               display: "flex",
               alignItems: "center",
@@ -35,15 +39,39 @@ export default function Header() {
             </p>
           </div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
           <div style={{ textAlign: "right" }}>
-            <div style={{ fontSize: "13px", color: "#64748b", marginBottom: "2px" }}>
-              {new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", year: "numeric" })}
+            <div style={{ fontSize: "13px", color: "#0f172a", fontWeight: 500, marginBottom: "2px" }}>
+              {user?.username}
             </div>
             <div style={{ fontSize: "12px", color: "#94a3b8" }}>
-              {new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
+              {user?.email}
             </div>
           </div>
+          <button
+            onClick={logout}
+            style={{
+              padding: "8px 16px",
+              background: "white",
+              color: "#64748b",
+              border: "1px solid #cbd5e1",
+              borderRadius: "6px",
+              fontWeight: 500,
+              cursor: "pointer",
+              fontSize: "13px",
+              transition: "all 0.15s ease",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "#f8fafc";
+              e.currentTarget.style.borderColor = "#94a3b8";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "white";
+              e.currentTarget.style.borderColor = "#cbd5e1";
+            }}
+          >
+            Logout
+          </button>
         </div>
       </div>
     </header>

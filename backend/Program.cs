@@ -1,16 +1,23 @@
 using backend.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// ============================================
+// Services Configuration
+// ============================================
+
+// Controllers
 builder.Services.AddControllers();
 
-// Swagger/OpenAPI
+// Swagger/OpenAPI (for API documentation)
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// ✅ CORS for React frontend (Vite default)
+// CORS Configuration (allow frontend to access API)
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
@@ -19,13 +26,38 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
-// DbContext (SQLite)
+// Database Context (SQLite)
 builder.Services.AddDbContext<LibraryDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// JWT Authentication Configuration
+var jwtKey = builder.Configuration["Jwt:Key"]
+    ?? "your-super-secret-key-min-32-characters-long-for-security";
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = builder.Configuration["Jwt:Issuer"] ?? "LibraryManagementSystem",
+            ValidAudience = builder.Configuration["Jwt:Audience"] ?? "LibraryManagementSystem",
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+        };
+    });
+
+builder.Services.AddAuthorization();
+
+// ============================================
+// Application Building
+// ============================================
+
 var app = builder.Build();
 
-// ✅ Global exception handler (no extra ErrorController needed)
+// Global Exception Handler
 app.UseExceptionHandler(errorApp =>
 {
     errorApp.Run(async context =>
@@ -40,44 +72,28 @@ app.UseExceptionHandler(errorApp =>
     });
 });
 
-// Swagger only in development
+// Swagger UI (only in development)
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+// HTTPS Redirection (only in production)
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
-// ✅ Enable CORS before mapping controllers
+// CORS (must be before authentication)
 app.UseCors("AllowFrontend");
 
-// Map controller routes
+// Authentication & Authorization
+app.UseAuthentication();
+app.UseAuthorization();
+
+// Map API routes
 app.MapControllers();
 
-// (Optional) Keep this for now; you can delete later.
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast = Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
-
+// Run the application
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}

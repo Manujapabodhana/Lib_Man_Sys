@@ -14,7 +14,7 @@ export default function ActivitySection() {
       description: "1984 was updated",
       time: "5 hours ago",
       type: "edit",
-      color: "#2563eb",
+      color: "#1e293b",
     },
     {
       id: 3,
